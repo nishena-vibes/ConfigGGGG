@@ -1,0 +1,15 @@
+program:
+  - op: load_const
+    b: 49
+    c: 406
+  - op: load_mem
+    b: 287
+    c: 18
+    d: 32
+  - op: store_mem
+    b: 54
+    c: 39
+    d: 116
+  - op: bit_not
+    b: 4
+    c: 624
