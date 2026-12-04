@@ -1,0 +1,59 @@
+program:
+  # Базовые адреса в регистрах: reg[1] = 2000, reg[5] = 2100
+  - op: load_const
+    b: 1
+    c: 2000
+  - op: load_const
+    b: 5
+    c: 2100
+
+  # Элемент 0: 10 -> mem[2000] -> reg[2] -> mem[2100]
+  - op: load_const
+    b: 2
+    c: 10
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 0
+  - op: load_mem
+    b: 0
+    c: 1
+    d: 2
+  - op: store_mem
+    b: 2
+    c: 5
+    d: 0
+
+  # Элемент 1: 20 -> mem[2001] -> reg[3] -> mem[2101]
+  - op: load_const
+    b: 3
+    c: 20
+  - op: store_mem
+    b: 3
+    c: 1
+    d: 1
+  - op: load_mem
+    b: 1
+    c: 1
+    d: 3
+  - op: store_mem
+    b: 3
+    c: 5
+    d: 1
+
+  # Элемент 2: 30 -> mem[2002] -> reg[4] -> mem[2102]
+  - op: load_const
+    b: 4
+    c: 30
+  - op: store_mem
+    b: 4
+    c: 1
+    d: 2
+  - op: load_mem
+    b: 2
+    c: 1
+    d: 4
+  - op: store_mem
+    b: 4
+    c: 5
+    d: 2
