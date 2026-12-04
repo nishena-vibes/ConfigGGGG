@@ -1,0 +1,148 @@
+program:
+  - op: load_const
+    b: 1
+    c: 5000
+
+  # Элемент 0: 15 -> ~15 = -16 -> mem[5000]
+  - op: load_const
+    b: 2
+    c: 15
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 0
+  - op: load_mem
+    b: 0
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5000
+
+  # Элемент 1: 31 -> ~31 = -32 -> mem[5001]
+  - op: load_const
+    b: 2
+    c: 31
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 1
+  - op: load_mem
+    b: 1
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5001
+
+  # Элемент 2: 63 -> ~63 = -64 -> mem[5002]
+  - op: load_const
+    b: 2
+    c: 63
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 2
+  - op: load_mem
+    b: 2
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5002
+
+  # Элемент 3: 127 -> ~127 = -128 -> mem[5003]
+  - op: load_const
+    b: 2
+    c: 127
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 3
+  - op: load_mem
+    b: 3
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5003
+
+  # Элемент 4: 406 -> ~406 = -407 -> mem[5004]
+  - op: load_const
+    b: 2
+    c: 406
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 4
+  - op: load_mem
+    b: 4
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5004
+
+  # Элемент 5: 624 -> ~624 = -625 -> mem[5005]
+  - op: load_const
+    b: 2
+    c: 624
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 5
+  - op: load_mem
+    b: 5
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5005
+
+  # Элемент 6: 1023 -> ~1023 = -1024 -> mem[5006]
+  - op: load_const
+    b: 2
+    c: 1023
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 6
+  - op: load_mem
+    b: 6
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5006
+
+  # Элемент 7: 2048 -> ~2048 = -2049 -> mem[5007]
+  - op: load_const
+    b: 2
+    c: 2048
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 7
+  - op: load_mem
+    b: 7
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5007
+
+  # Элемент 8: 4095 -> ~4095 = -4096 -> mem[5008]
+  - op: load_const
+    b: 2
+    c: 4095
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 8
+  - op: load_mem
+    b: 8
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 5008
