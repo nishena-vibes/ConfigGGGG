@@ -1,0 +1,7 @@
+program:
+  - op: load_const
+    b: 2
+    c: 406
+  - op: bit_not
+    b: 2
+    c: 624

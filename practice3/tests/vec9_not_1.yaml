@@ -1,0 +1,148 @@
+program:
+  - op: load_const
+    b: 1
+    c: 3000
+
+  # Элемент 0: 0 -> ~0 = -1 -> mem[3000]
+  - op: load_const
+    b: 2
+    c: 0
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 0
+  - op: load_mem
+    b: 0
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3000
+
+  # Элемент 1: 1 -> ~1 = -2 -> mem[3001]
+  - op: load_const
+    b: 2
+    c: 1
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 1
+  - op: load_mem
+    b: 1
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3001
+
+  # Элемент 2: 2 -> ~2 = -3 -> mem[3002]
+  - op: load_const
+    b: 2
+    c: 2
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 2
+  - op: load_mem
+    b: 2
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3002
+
+  # Элемент 3: 5 -> ~5 = -6 -> mem[3003]
+  - op: load_const
+    b: 2
+    c: 5
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 3
+  - op: load_mem
+    b: 3
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3003
+
+  # Элемент 4: 10 -> ~10 = -11 -> mem[3004]
+  - op: load_const
+    b: 2
+    c: 10
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 4
+  - op: load_mem
+    b: 4
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3004
+
+  # Элемент 5: 42 -> ~42 = -43 -> mem[3005]
+  - op: load_const
+    b: 2
+    c: 42
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 5
+  - op: load_mem
+    b: 5
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3005
+
+  # Элемент 6: 100 -> ~100 = -101 -> mem[3006]
+  - op: load_const
+    b: 2
+    c: 100
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 6
+  - op: load_mem
+    b: 6
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3006
+
+  # Элемент 7: 255 -> ~255 = -256 -> mem[3007]
+  - op: load_const
+    b: 2
+    c: 255
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 7
+  - op: load_mem
+    b: 7
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3007
+
+  # Элемент 8: 512 -> ~512 = -513 -> mem[3008]
+  - op: load_const
+    b: 2
+    c: 512
+  - op: store_mem
+    b: 2
+    c: 1
+    d: 8
+  - op: load_mem
+    b: 8
+    c: 1
+    d: 2
+  - op: bit_not
+    b: 2
+    c: 3008

@@ -79,6 +79,14 @@ class VirtualMachine:
         if addr < 0 or addr >= len(self.memory):
             raise IndexError(f"Выход за пределы памяти: адрес {addr}")
 
+    def _exec_bit_not(self, inst: dict[str, int | str]) -> None:
+        """Выполняет унарную операцию побитового НЕ: mem[C] = ~reg[B]."""
+        reg_b = int(inst["B"])
+        mem_c = int(inst["C"])
+        self._check_reg(reg_b)
+        self._check_addr(mem_c)
+        self.memory[mem_c] = ~self.regs[reg_b]
+
     def _check_reg(self, reg: int) -> None:
         """Проверяет допустимость номера регистра."""
         if reg < 0 or reg >= len(self.regs):
@@ -111,7 +119,7 @@ class VirtualMachine:
             self._check_addr(addr)
             self.memory[addr] = self.regs[reg_b]
         elif op == "bit_not":
-            raise NotImplementedError("Команда bit_not реализуется на Этапе 4")
+            self._exec_bit_not(inst)
         else:
             raise ValueError(f"Неподдерживаемая операция: {op}")
 
@@ -151,6 +159,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Ошибка выполнения: {exc}", file=sys.stderr)
         return 1
     return 0
+
+
 
 
 if __name__ == "__main__":
