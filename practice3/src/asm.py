@@ -13,7 +13,6 @@ INSTRUCTION_SIZE = 5
 BITS_PER_BYTE = 8
 HEX_WIDTH = 2
 
-# (код операции A, ((имя_поля, младший_бит, ширина_бит), ...))
 FIELD_LAYOUTS: dict[str, tuple[int, tuple[tuple[str, int, int], ...]]] = {
     "load_const": (
         1,
@@ -97,7 +96,12 @@ def assemble_to_ir(source_path: Path) -> list[dict[str, int | str]]:
     ]
 
 
-def _pack_field(value: int, offset: int, width: int, op: str, field: str) -> int:
+def _pack_field(
+    value: int,
+    offset: int,
+    width: int,
+    op: str,
+    field: str) -> int:
     """Проверяет ширину поля и возвращает сдвинутую битовую маску."""
     max_val = (1 << width) - 1
     if value > max_val:

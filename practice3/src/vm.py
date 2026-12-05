@@ -11,6 +11,7 @@ from src.asm import FIELD_LAYOUTS, INSTRUCTION_SIZE
 
 REG_COUNT = 64
 MEM_SIZE = 65536
+AMOUNT_OF_PARTS = 2
 OPCODE_TO_SPEC: dict[int, tuple[str, tuple[tuple[str, int, int], ...]]] = {
     opcode: (op, specs) for op, (opcode, specs) in FIELD_LAYOUTS.items()
 }
@@ -19,7 +20,7 @@ OPCODE_TO_SPEC: dict[int, tuple[str, tuple[tuple[str, int, int], ...]]] = {
 def parse_range(raw: str) -> tuple[int, int]:
     """Разбирает диапазон адресов вида 'start:end'."""
     parts = raw.split(":")
-    if len(parts) != 2:
+    if len(parts) != AMOUNT_OF_PARTS:
         raise ValueError("Диапазон адресов должен быть в формате 'start:end'")
     start, end = int(parts[0]), int(parts[1])
     if start < 0 or end < start or end >= MEM_SIZE:
